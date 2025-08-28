@@ -45,4 +45,16 @@ public class AppointmentService {
         })
         .orElseThrow(() -> new EntityNotFoundException("Appointment not fount with id:" + id));
     }
+
+    public void addAppointmentEntity(AppointmentDto appointment) {
+        AppointmentEntity appointmentt = new AppointmentEntity();
+        appointmentt.setPhoneNumber(appointment.getPhoneNumber());
+        appointmentt.setMake(appointment.getMake());
+        appointmentt.setModel(appointment.getModel());
+        appointmentt.setNote(appointment.getNote());
+        appointmentt.setDate(appointment.getDate());
+        appointmentt.setState(appointment.getState());
+
+        appointmentRepo.save(appointmentt);
+    }
 }
